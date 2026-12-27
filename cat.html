@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ваш телефон колонизирован</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    background: linear-gradient(45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #00ffff, #0000ff, #8b00ff, #ff0000);
+    background-size: 400% 400%;
+    animation: rainbow 8s ease infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Arial Black', Impact, sans-serif;
+  }
+
+  @keyframes rainbow {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .images {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .images img {
+    position: absolute;
+    object-fit: cover;
+    opacity: 0.9;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+  }
+
+  .title {
+    position: relative;
+    z-index: 10;
+    color: #fff;
+    text-align: center;
+    font-size: clamp(24px, 6vw, 80px);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-shadow:
+      0 0 10px #fff,
+      0 0 20px #ff00ff,
+      0 0 40px #00ffff,
+      0 0 80px #ff0000;
+    animation: pulse 1.5s ease-in-out infinite;
+    padding: 20px;
+    background: rgba(0,0,0,0.35);
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+</style>
+</head>
+<body>
+
+<div class="images" id="images"></div>
+
+<h1 class="title">Ваш телефон<br>колонизирован</h1>
+
+<script>
+  // Имя файла вашей картинки (лежит в той же папке, что и index.html)
+  const IMG_URL = "IMG_20261227_212241_297.jpg";
+
+  const container = document.getElementById("images");
+  const COUNT = 40; // количество картинок
+
+  function random(min, max) {
+    return Math.random() * (max - min) + min;
+  }
+
+  for (let i = 0; i < COUNT; i++) {
+    const img = document.createElement("img");
+    img.src = IMG_URL;
+
+    const w = random(80, 400);
+    const h = random(80, 400);
+
+    img.style.width = w + "px";
+    img.style.height = h + "px";
+    img.style.left = random(0, 100) + "vw";
+    img.style.top = random(0, 100) + "vh";
+    img.style.transform = `translate(-50%, -50%) rotate(${random(-15, 15)}deg)`;
+    img.style.opacity = random(0.5, 1);
+    img.style.filter = `blur(${random(0, 2)}px)`;
+
+    container.appendChild(img);
+  }
+</script>
+
+</body>
+</html>
